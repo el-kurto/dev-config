@@ -22,9 +22,14 @@ enable these tools get nothing.
 Scalar defaults (tmux `prefix`, `historyLimit`, …) use `lib.mkDefault`, so they
 can be overridden by plain assignment — no `mkForce`. List/lines/attr options
 (permissions, `extraConfig`, prezto `pmodules`, claude `context`) merge with
-your additions automatically.
+your additions automatically. Exception: tmux styling (status bar, borders,
+window and message styles) is emitted with `lib.mkAfter`, so it lands after
+other `extraConfig` themes (e.g. stylix's `source-file`); to override one of those `set` lines, use
+`lib.mkOrder 2000`.
 
-Theming is not included — no colors, no `theme.enable`. Layer it yourself.
+No theme is imposed. tmux styling uses the terminal's ANSI colours unless you
+set `programs.tmux.palette` (base16 slots, e.g.
+`config.lib.stylix.colors.withHashtag`).
 
 ## Usage
 
@@ -108,7 +113,7 @@ flake.nix              # inputs (nixpkgs, nvf, claude-code) + module exports
 devenv.nix             # dev shell for this repo (git hooks)
 modules/
   default.nix          # aggregate dev-tooling bundle
-  tmux.nix             # theme-free tmux
+  tmux.nix             # tmux; palette defaults to terminal ANSI colours
   zsh.nix              # prezto base
   lazygit.nix
   direnv.nix           # direnv + nix-direnv
