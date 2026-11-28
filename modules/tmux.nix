@@ -15,7 +15,7 @@
     base01 = "black";
     base02 = "brightblack";
     base03 = "brightblack";
-    base04 = "brightblack";
+    base04 = "white";
     base05 = "white";
     base06 = "brightwhite";
     base07 = "brightwhite";

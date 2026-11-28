@@ -22,12 +22,14 @@ enable these tools get nothing.
 Scalar defaults (tmux `prefix`, `historyLimit`, …) use `lib.mkDefault`, so they
 can be overridden by plain assignment — no `mkForce`. List/lines/attr options
 (permissions, `extraConfig`, prezto `pmodules`, claude `context`) merge with
-your additions automatically.
+your additions automatically. Exception: tmux styling (status bar, borders,
+window and message styles) is emitted with `lib.mkAfter`, so it lands after
+theme plugins that `source-file`; to override one of those `set` lines, use
+`lib.mkOrder 2000`.
 
-Theming is not included — no colors, no `theme.enable`. Layer it yourself.
-The one hook is tmux's `programs.tmux.palette` (base16 slots): it defaults to
-the terminal's ANSI colours, or takes e.g.
-`config.lib.stylix.colors.withHashtag`.
+No theme is imposed. tmux styling uses the terminal's ANSI colours unless you
+set `programs.tmux.palette` (base16 slots, e.g.
+`config.lib.stylix.colors.withHashtag`).
 
 ## Usage
 
