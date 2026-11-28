@@ -34,7 +34,7 @@ in {
       freeformType = lib.types.attrsOf lib.types.anything;
       options = lib.mapAttrs (name: default:
         lib.mkOption {
-          type = lib.types.str;
+          type = lib.types.strMatching "#[0-9a-fA-F]{6}|[a-z]+[0-9]*";
           inherit default;
           description = "tmux colour for base16 slot ${name}.";
         })
@@ -105,7 +105,7 @@ in {
           # Pane-number overlay (prefix+q) — 2s flash
           set -g display-panes-time 2000
         ''
-        # mkAfter so the palette wins over theme plugins that source a file (e.g. stylix)
+        # mkAfter so the palette wins over other extraConfig themes (e.g. stylix's source-file)
         (lib.mkAfter ''
           set -g pane-border-style "fg=${c.base04}"
           set -g pane-active-border-style "fg=${c.base0D}"

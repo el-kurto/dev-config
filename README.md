@@ -24,7 +24,7 @@ can be overridden by plain assignment — no `mkForce`. List/lines/attr options
 (permissions, `extraConfig`, prezto `pmodules`, claude `context`) merge with
 your additions automatically. Exception: tmux styling (status bar, borders,
 window and message styles) is emitted with `lib.mkAfter`, so it lands after
-theme plugins that `source-file`; to override one of those `set` lines, use
+other `extraConfig` themes (e.g. stylix's `source-file`); to override one of those `set` lines, use
 `lib.mkOrder 2000`.
 
 No theme is imposed. tmux styling uses the terminal's ANSI colours unless you
