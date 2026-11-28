@@ -90,7 +90,8 @@ in {
           bind-key -T copy-mode-vi v send-keys -X begin-selection
           bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel
 
-          # Copies reach the system clipboard via OSC 52 through the outer terminal (kitty, WezTerm), over SSH and WSL alike; `on` also lets nvim etc. inside panes set it
+          # Copies reach the system clipboard via OSC 52 through the outer terminal (kitty, WezTerm), over SSH and WSL alike.
+          # `on` accepts OSC 52 from pane programs (remote tmux/nvim over SSH); `*:clipboard` lets a nested tmux (TERM tmux-*) emit it too.
           set -s set-clipboard on
           set -as terminal-features ',*:clipboard'
 
