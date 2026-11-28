@@ -25,6 +25,9 @@ can be overridden by plain assignment — no `mkForce`. List/lines/attr options
 your additions automatically.
 
 Theming is not included — no colors, no `theme.enable`. Layer it yourself.
+The one hook is tmux's `programs.tmux.palette` (base16 slots): it defaults to
+the terminal's ANSI colours, or takes e.g.
+`config.lib.stylix.colors.withHashtag`.
 
 ## Usage
 
@@ -108,7 +111,7 @@ flake.nix              # inputs (nixpkgs, nvf, claude-code) + module exports
 devenv.nix             # dev shell for this repo (git hooks)
 modules/
   default.nix          # aggregate dev-tooling bundle
-  tmux.nix             # theme-free tmux
+  tmux.nix             # tmux; palette defaults to terminal ANSI colours
   zsh.nix              # prezto base
   lazygit.nix
   direnv.nix           # direnv + nix-direnv
