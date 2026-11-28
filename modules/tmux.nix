@@ -6,10 +6,6 @@
 }: let
   cfg = config.programs.tmux;
   c = cfg.palette;
-  copyCmd =
-    if pkgs.stdenv.hostPlatform.isDarwin
-    then "pbcopy"
-    else "wl-copy";
   ansiDefaults = {
     base00 = "black";
     base01 = "black";
@@ -92,8 +88,11 @@ in {
           bind c new-window -c "#{pane_current_path}"
 
           bind-key -T copy-mode-vi v send-keys -X begin-selection
-          bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel "${copyCmd}"
-          bind-key -T copy-mode-vi MouseDragEnd1Pane send-keys -X copy-pipe-and-cancel "${copyCmd}"
+          bind-key -T copy-mode-vi y send-keys -X copy-pipe-and-cancel
+
+          # Copies reach the system clipboard via OSC 52 through the outer terminal (kitty, WezTerm), over SSH and WSL alike; `on` also lets nvim etc. inside panes set it
+          set -s set-clipboard on
+          set -as terminal-features ',*:clipboard'
 
           bind r source-file ~/.config/tmux/tmux.conf \; display "reloaded"
 
