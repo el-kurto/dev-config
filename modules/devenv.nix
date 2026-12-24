@@ -24,6 +24,8 @@ in {
   '';
 
   xdg.configFile."direnv/lib/devenv.sh" = lib.mkIf (cfg.enable && config.programs.direnv.enable) {
-    source = direnvrc;
+    source = pkgs.runCommand "devenv-direnvrc" {} ''
+      sed -E 's/(^|[^[:alnum:]_])_nix_/\1_devenv_nix_/g' ${direnvrc} > $out
+    '';
   };
 }
